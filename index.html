@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon Go</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <main class="start-card">
+        <h1>Pokemon Go</h1>
+        <p class="subtitle">Start a new adventure or continue a save.</p>
+        <button id="new-game-button" class="main-button" type="button">New Game</button>
+        <button id="continue-button" class="main-button secondary" type="button">Continue</button>
+        <p id="page-message" class="message" aria-live="polite"></p>
+    </main>
+
+    <section id="new-game-modal" class="modal" hidden>
+        <div class="backdrop" data-close-modal></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="new-game-title">
+            <button class="close-button" type="button" data-close-modal aria-label="Close">&times;</button>
+            <h2 id="new-game-title">New Game</h2>
+            <p class="subtitle">Choose your trainer name.</p>
+            <form id="new-game-form">
+                <label for="trainer-name">Trainer name</label>
+                <input id="trainer-name" name="trainername" maxlength="40" required>
+                <button id="create-game-button" class="main-button" type="submit">Start Game</button>
+            </form>
+            <p id="new-game-message" class="message" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <section id="continue-modal" class="modal" hidden>
+        <div class="backdrop" data-close-modal></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="continue-title">
+            <button class="close-button" type="button" data-close-modal aria-label="Close">&times;</button>
+            <h2 id="continue-title">Continue</h2>
+            <p id="saves-message" class="message" aria-live="polite">Loading saves...</p>
+            <div id="saves-list"></div>
+        </div>
+    </section>
+
+    <script src="index.js"></script>
+</body>
+</html>

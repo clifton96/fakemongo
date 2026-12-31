@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body {
+    background: radial-gradient(ellipse at center, #e5f1d6 0%, #a8c58a 55%, #70885f 100%);
+    color: #1f2937;
+    font: 16px Arial, sans-serif;
+}
+[hidden] { display: none !important; }
+.catch-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7vh 20px max(28px, env(safe-area-inset-bottom));
+}
+.catch-title {
+    margin: 0;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 0 1px 2px #fff9;
+}
+.pokemon-sprite {
+    width: min(58vw, 240px);
+    height: min(42vh, 240px);
+    object-fit: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 10px 8px #0003);
+}
+.catch-status {
+    min-height: 24px;
+    margin: 0;
+    text-align: center;
+}
+.catch-status.error { color: #b91c1c; }
+.pokeball-button {
+    display: grid;
+    width: 100px;
+    height: 100px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 120ms ease;
+}
+.pokeball-button:hover:not(:disabled) { transform: scale(1.1); }
+.pokeball-button:active:not(:disabled) { transform: scale(.94); }
+.pokeball-button:disabled { cursor: wait; opacity: .65; }
+.pokeball-button img {
+    width: 82px;
+    height: 82px;
+    image-rendering: pixelated;
+}
+.back-link { color: #173c19; font-weight: 700; }
